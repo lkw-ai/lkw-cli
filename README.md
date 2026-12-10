@@ -97,7 +97,7 @@ lkw workflow import <targetProjectId> ./my-wf.json
 
 | Command | What |
 | :--- | :--- |
-| `lkw mocks ping [client] [--base <url>]` | Ping `lkw-mocks.vercel.app` `/health` and probe a known client endpoint (arcom, hubio). |
+| `lkw mocks ping [client] [--base <url>]` | Ping `lkw-mocks.vercel.app` `/health` and optionally probe a client mock at `/<client>/`. |
 
 ### Misc
 
