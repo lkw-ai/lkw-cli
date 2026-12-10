@@ -11,7 +11,7 @@ const DEFAULT_BASE = 'https://lkw-mocks.vercel.app';
 export function mocksPingCommand(): Command {
   return new Command('ping')
     .description('Ping the lkw-mocks service and list available client mocks')
-    .argument('[client]', 'optional client name to test a known endpoint (e.g. arcom, hubio)')
+    .argument('[client]', 'optional client mock to probe (GET /<client>/)')
     .option('--base <url>', 'override base URL', DEFAULT_BASE)
     .action(async (client: string | undefined, opts: { base: string }) => {
       const base = opts.base.replace(/\/$/, '');
@@ -21,11 +21,7 @@ export function mocksPingCommand(): Command {
         console.log(`${symbols.success} ${colors.bold('health')}: ${colors.success(String(healthBody.status ?? health.status))} ${colors.dim(`(${base}/health)`)}`);
 
         if (client) {
-          const probes: Record<string, string> = {
-            arcom: '/arcom/siga/cargas/pendentes-liberacao',
-            hubio: '/hubio/risco/00000000000191',
-          };
-          const probe = probes[client] ?? `/${client}/`;
+          const probe = `/${encodeURIComponent(client)}/`;
           const r = await fetch(`${base}${probe}`);
           const sym = r.ok ? symbols.success : symbols.error;
           console.log(`${sym} ${colors.bold(client)}: HTTP ${r.status} ${colors.dim(`(${base}${probe})`)}`);
